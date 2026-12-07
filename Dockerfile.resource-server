@@ -12,7 +12,7 @@ RUN go mod download
 COPY . .
 RUN go build -o /out/resource-server ./cmd/resource-server
 
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk add --no-cache ca-certificates
 COPY --from=build /out/resource-server /usr/local/bin/resource-server
 # A fixed numeric non-root UID (ADR-0022, decision 7): Kubernetes'
